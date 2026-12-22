@@ -23,31 +23,38 @@ input{width:100%;padding:10px;border:1px solid #d9deea;border-radius:8px;margin:
 .foot{padding:30px 0 16px;text-align:center;color:#8a93a6;font-size:12px}
 .tab{cursor:pointer}.tog,.btn{cursor:pointer}.tab:hover{color:#1f4fd8}.msg{margin-top:12px;font-size:14px;color:#0b7a3b;font-weight:600;min-height:20px}
 @media(max-width:760px){.top{padding:0 16px;gap:14px;height:auto;min-height:56px;flex-wrap:wrap}.badge{margin-left:0;font-size:11px}.main{padding:20px 16px}.grid,.grid[style]{grid-template-columns:1fr!important}.tab.on{padding:12px 0}.tab{padding:12px 0}}
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 16px;background:#f4f6fb}
+.splash h1{font-size:clamp(56px,14vw,128px);letter-spacing:-0.03em;color:#1f4fd8;margin:0 0 14px;line-height:1}
+.splash .slogan{font-size:clamp(18px,3.2vw,26px);max-width:620px;margin:0 auto 26px;color:#1d2433;text-wrap:balance}
+.splash .tag{color:#5b6475;font-size:14px;margin-bottom:30px}
+.splash .enter{display:inline-block;background:#1f4fd8;color:#fff;border-radius:10px;padding:14px 30px;font-weight:600;font-size:16px;cursor:pointer;border:0;font-family:inherit}
+.splash .enter:hover{background:#173fb0}.logo{cursor:pointer}
 </style>
 </head><body><div id="app">
-<div id="s1"><div class="top"><span class="logo">Credo</span><span class="tab on" data-go="1">Holder</span><span class="tab" data-go="2">Issuer</span><span class="tab" data-go="3">Verifier</span><span class="badge">Concept mockup · Coming next term</span></div>
+<div id="s0" class="splash"><h1>Credo</h1><p class="slogan">Prove a claim. Reveal only what's needed.</p><div class="tag">Graduation project &middot; Concept mockup &middot; Coming next term</div><button class="enter" data-go="1">Explore the interface</button></div>
+<div id="s1"><div class="top"><span class="logo" data-go="0">Credo</span><span class="tab on" data-go="1">Holder</span><span class="tab" data-go="2">Issuer</span><span class="tab" data-go="3">Verifier</span><span class="badge">Concept mockup · Coming next term</span></div>
 <div class="main"><h1>My credentials</h1><div class="sub">Choose what to share when a verifier asks.</div>
 <div class="grid"><div class="card"><h3>National ID</h3><div class="mut">Issued 2026-12-01 · Trusted issuer ✓</div>
 <div class="row">Full name<div class="tog off"></div></div><div class="row">Birth date<div class="tog off"></div></div><div class="row">Country<div class="tog off"></div></div><div class="row">Is above 18<div class="tog"></div></div><div class="btn">Present to Broker</div></div>
 <div class="card"><h3>Audit log</h3><div class="mut">Encrypted records on the ledger</div><div class="row">Last event<span class="mut">Credential received</span></div><div class="row">Written<span class="mut">2026-12-20</span></div><div class="btn">Read log</div></div>
 <div class="card"><h3>Documents (Storj)</h3><div class="mut">Decentralized storage</div><div class="row">sample-document.png<span class="mut">205 KiB</span></div><div class="btn">Upload</div> <div class="btn" style="background:#5b6475">Share link</div></div></div></div></div>
-<div id="s2"><div class="top"><span class="logo">Credo</span><span class="tab" data-go="1">Holder</span><span class="tab on" data-go="2">Issuer</span><span class="tab" data-go="3">Verifier</span><span class="badge">Concept mockup · Coming next term</span></div>
+<div id="s2"><div class="top"><span class="logo" data-go="0">Credo</span><span class="tab" data-go="1">Holder</span><span class="tab on" data-go="2">Issuer</span><span class="tab" data-go="3">Verifier</span><span class="badge">Concept mockup · Coming next term</span></div>
 <div class="main"><h1>Issue a credential</h1><div class="sub">Review the request, enter the data, send the offer.</div>
 <div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h3>Incoming request</h3><div class="mut">From a connected holder · exchange id shown automatically</div><div class="row">Type<span class="mut">National ID</span></div><div class="row">Status<span class="mut">Waiting for approval</span></div></div>
 <div class="card"><label>First name</label><input value="Sample"><label>Family name</label><input value="Person"><label>Birth date</label><input value="2000-01-01"><div class="btn">Approve and send offer</div></div></div></div></div>
-<div id="s3"><div class="top"><span class="logo">Credo</span><span class="tab" data-go="1">Holder</span><span class="tab" data-go="2">Issuer</span><span class="tab on" data-go="3">Verifier</span><span class="badge">Concept mockup · Coming next term</span></div>
+<div id="s3"><div class="top"><span class="logo" data-go="0">Credo</span><span class="tab" data-go="1">Holder</span><span class="tab" data-go="2">Issuer</span><span class="tab on" data-go="3">Verifier</span><span class="badge">Concept mockup · Coming next term</span></div>
 <div class="main"><h1>Verify a presentation</h1><div class="sub">The ledger trust registry decides which issuers are accepted.</div>
 <div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h3>Presentation received</h3><div class="row">Revealed field<span class="mut">isAbove18 = true</span></div><div class="row">Issuer<span class="mut">did:key:z… (registered)</span></div><div class="ok" style="margin-top:14px">✓ Verified</div></div>
 <div class="card"><h3>Untrusted issuer</h3><div class="row">Issuer<span class="mut">not in registry</span></div><div class="bad" style="margin-top:14px">✕ Rejected — issuer not trusted</div><div class="mut" style="margin-top:10px">The holder is notified with the reason.</div></div></div></div></div>
 </div><div class="foot">Illustrative design with sample data — not the working system</div>
 
 <script>
-function show(n){for(const i of [1,2,3])document.getElementById('s'+i).style.display=(i===n)?'block':'none';window.scrollTo(0,0);try{history.replaceState(null,'','#'+n)}catch(e){}}
+function show(n){for(const i of [0,1,2,3])document.getElementById('s'+i).style.display=(i===n)?(i===0?'flex':'block'):'none';window.scrollTo(0,0);try{history.replaceState(null,'','#'+n)}catch(e){}}
 document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>show(+e.dataset.go));
 document.querySelectorAll('.tog').forEach(t=>t.onclick=()=>t.classList.toggle('off'));
 const msgs={'Present to Broker':['s3','Presentation sent. Opening the Verifier screen...'],'Approve and send offer':['','Offer sent to the holder (demo only).'],'Read log':['','Audit log decrypted (demo only).'],'Upload':['','File uploaded (demo only).'],'Share link':['','Link created for 1 hour (demo only).']};
 document.querySelectorAll('.btn').forEach(b=>{const k=b.textContent.trim();b.onclick=()=>{const m=msgs[k];let box=b.parentElement.querySelector('.msg');if(!box){box=document.createElement('div');box.className='msg';b.parentElement.appendChild(box)}box.textContent=m?m[1]:'';if(k==='Present to Broker')setTimeout(()=>show(3),900)}});
-show(+(location.hash.slice(1)||1));
+show(+(location.hash.slice(1)||0));
 </script>
 
 </body></html>
