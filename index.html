@@ -29,9 +29,32 @@ input{width:100%;padding:10px;border:1px solid #d9deea;border-radius:8px;margin:
 .splash .tag{color:#5b6475;font-size:14px;margin-bottom:30px}
 .splash .enter{display:inline-block;background:#1f4fd8;color:#fff;border-radius:10px;padding:14px 30px;font-weight:600;font-size:16px;cursor:pointer;border:0;font-family:inherit}
 .splash .enter:hover{background:#173fb0}.logo{cursor:pointer}
+
+.splash{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 50% 0%,#e3eaff 0%,rgba(244,246,251,0) 70%),#f4f6fb}
+.splash:before{content:"";position:absolute;inset:-40px;background-image:radial-gradient(#b9c4e4 1.2px,transparent 1.3px);background-size:28px 28px;opacity:.55;animation:drift 40s linear infinite;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+@keyframes drift{to{transform:translate(28px,28px)}}
+.splash>*{position:relative}
+.splash h1{font-size:clamp(52px,12vw,104px);margin-bottom:10px;animation:rise .8s ease both}
+.splash .slogan{margin-bottom:22px;animation:rise .8s .12s ease both}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+.cc{width:min(340px,100%);background:#fff;border:1px solid #d9deea;border-radius:16px;padding:16px 18px;text-align:left;box-shadow:0 14px 40px rgba(31,79,216,.12);margin-bottom:22px;animation:rise .8s .25s ease both}
+.cc-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5b6475;margin-bottom:6px}.cc-h b{color:#1d2433;font-size:14px}
+.cc-h i{font-style:normal;color:#0b7a3b;background:#e6f6ec;border-radius:20px;padding:2px 9px;font-weight:600}
+.f{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eef0f6;font-size:14px}
+.f span:first-child{color:#5b6475}.f span:last-child{transition:filter .45s,opacity .45s;font-weight:600}
+.f.hid span:last-child{filter:blur(7px);opacity:.55}
+.f.keep span:last-child{color:#0b7a3b}
+.cc-s{font-size:12px;color:#5b6475;margin-top:8px;min-height:16px;transition:opacity .4s;opacity:0}.cc.done .cc-s{opacity:1}
+@media(prefers-reduced-motion:reduce){.splash:before,.splash h1,.splash .slogan,.cc{animation:none}.f span:last-child,.cc-s{transition:none}}
 </style>
 </head><body><div id="app">
-<div id="s0" class="splash"><h1>Credo</h1><p class="slogan">Prove a claim. Reveal only what's needed.</p><div class="tag">Graduation project &middot; Concept mockup &middot; Coming next term</div><button class="enter" data-go="1">Explore the interface</button></div>
+<div id="s0" class="splash"><h1>Credo</h1><p class="slogan">Prove a claim. Reveal only what's needed.</p><div class="cc" id="cc"><div class="cc-h"><b>National ID</b><i>Trusted issuer</i></div>
+<div class="f"><span>Full name</span><span>Sample Person</span></div>
+<div class="f"><span>Birth date</span><span>2000-01-01</span></div>
+<div class="f"><span>Country</span><span>Egypt</span></div>
+<div class="f keep"><span>Is above 18</span><span>true</span></div>
+<div class="cc-s">Shared with the verifier: isAbove18 only</div></div>
+<div class="tag">Graduation project &middot; Concept mockup &middot; Coming next term</div><button class="enter" data-go="1">Explore the interface</button></div>
 <div id="s1"><div class="top"><span class="logo" data-go="0">Credo</span><span class="tab on" data-go="1">Holder</span><span class="tab" data-go="2">Issuer</span><span class="tab" data-go="3">Verifier</span><span class="badge">Concept mockup · Coming next term</span></div>
 <div class="main"><h1>My credentials</h1><div class="sub">Choose what to share when a verifier asks.</div>
 <div class="grid"><div class="card"><h3>National ID</h3><div class="mut">Issued 2026-12-01 · Trusted issuer ✓</div>
@@ -57,4 +80,14 @@ document.querySelectorAll('.btn').forEach(b=>{const k=b.textContent.trim();b.onc
 show(+(location.hash.slice(1)||0));
 </script>
 
+<script>
+(function(){var cc=document.getElementById('cc');if(!cc)return;var rows=cc.querySelectorAll('.f:not(.keep)');
+var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function hideAll(){rows.forEach(function(r){r.classList.add('hid')});cc.classList.add('done')}
+if(reduce){hideAll();return}
+function cycle(){rows.forEach(function(r){r.classList.remove('hid')});cc.classList.remove('done');
+rows.forEach(function(r,i){setTimeout(function(){r.classList.add('hid')},1600+i*650)});
+setTimeout(function(){cc.classList.add('done')},1600+rows.length*650);}
+cycle();setInterval(cycle,8000);})();
+</script>
 </body></html>
